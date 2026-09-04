@@ -1,0 +1,13 @@
+"$schema" = "https://conductor.build/schemas/settings.repo.schema.json"
+
+[scripts]
+run_mode = "concurrent"
+
+# "Run" button: launch the themes preview server (Datasette + the plugin +
+# datasette-render-images) against the local demo databases. Builds the demo
+# data on first run if it is missing.
+[scripts.run.dev]
+available_in = ["local"]
+command = "make dev"
+default = true
+icon = "palette"

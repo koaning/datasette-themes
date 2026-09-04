@@ -1,0 +1,141 @@
+/* datasette-themes: Dark
+ *
+ * A comfortable, modern dark theme — not just recolored: refined typography,
+ * soft radii, subtle shadows, uppercase table headers, row hover and styled
+ * facets. Datasette's app.css uses concrete colors, so we win with specificity
+ * (and !important where the defaults out-specify us).
+ */
+:root {
+    --d-bg: #1c2128;
+    --d-panel: #22272e;
+    --d-subtle: #2d333b;
+    --d-border: #373e47;
+    --d-border-strong: #444c56;
+    --d-fg: #d1d5da;
+    --d-muted: #909dab;
+    --d-link: #6cb6ff;
+    --d-link-hover: #96c8ff;
+    --d-accent: #316dca;
+    --d-radius: 8px;
+    --d-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.35);
+    --d-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--d-bg);
+    color: var(--d-fg);
+    font-family: var(--d-font);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+}
+
+h1, h2, h3, h4, h5, h6 { color: #e6edf3; letter-spacing: -0.01em; }
+p, li, dt, dd, label, .db-table p { color: var(--d-fg); }
+small, .metadata-description, .zero-results, .rows-and-columns-count { color: var(--d-muted); }
+code, pre, tt { background: var(--d-subtle); border: 1px solid var(--d-border); border-radius: 6px; }
+
+a:link, a:visited { color: var(--d-link); text-decoration: none; }
+a:hover, a:focus, a:active { color: var(--d-link-hover); text-decoration: underline; }
+
+header {
+    background-color: var(--d-panel);
+    color: var(--d-muted);
+    border-bottom: 1px solid var(--d-border);
+}
+header a:link, header a:visited, header .crumbs a { color: #e6edf3; }
+header .crumbs a:hover { color: var(--d-link); }
+details.nav-menu .nav-menu-inner {
+    background-color: var(--d-panel);
+    border: 1px solid var(--d-border);
+    border-radius: var(--d-radius);
+    box-shadow: var(--d-shadow);
+    padding: 6px;
+}
+.nav-menu-inner a { color: #fff; border-radius: 6px; padding: 6px 10px; }
+.nav-menu-inner a:hover { background: var(--d-subtle); text-decoration: none; }
+
+.table-wrapper {
+    border: 1px solid var(--d-border);
+    border-radius: var(--d-radius);
+    box-shadow: var(--d-shadow);
+    overflow: hidden;
+}
+table.rows-and-columns { background-color: var(--d-panel); border: 0; }
+table.rows-and-columns thead th {
+    background-color: var(--d-subtle);
+    color: var(--d-muted);
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--d-border) !important;
+}
+table.rows-and-columns td { border-color: var(--d-border) !important; color: var(--d-fg); }
+table.rows-and-columns tbody tr:hover td { background-color: var(--d-subtle); }
+table a:link, table a:visited { color: var(--d-link); }
+
+.facet-info, p.suggested-facets a {
+    background: var(--d-panel);
+    border: 1px solid var(--d-border);
+    border-radius: var(--d-radius);
+    color: var(--d-fg);
+}
+p.suggested-facets a { display: inline-block; border-radius: 999px; padding: 2px 10px; margin: 2px 4px 2px 0; }
+
+input[type="text"], input[type="search"], textarea, select {
+    background-color: var(--d-subtle);
+    color: var(--d-fg);
+    border: 1px solid var(--d-border-strong);
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--d-link);
+    box-shadow: 0 0 0 3px rgba(108, 182, 255, 0.2);
+}
+/* Column-filter dropdowns: theme the .select-wrapper around <select>. */
+.select-wrapper {
+    background-color: var(--d-subtle);
+    border: 1px solid var(--d-border-strong);
+    border-radius: 6px;
+}
+.select-wrapper:focus-within { border-color: var(--d-link); }
+.select-wrapper::after { color: var(--d-muted); }
+.select-wrapper select { color: var(--d-fg); }
+
+/* SQL editor (CodeMirror) matched to the dark surfaces */
+.CodeMirror {
+    background: var(--d-subtle) !important;
+    color: var(--d-fg) !important;
+    border: 1px solid var(--d-border-strong) !important;
+    border-radius: 6px;
+}
+.CodeMirror-gutters { background: var(--d-panel) !important; border: 0 !important; }
+.CodeMirror-linenumber { color: var(--d-muted) !important; }
+.CodeMirror-cursor { border-left: 1px solid var(--d-fg) !important; }
+.CodeMirror-selected { background: rgba(108, 182, 255, 0.18) !important; }
+.cm-s-default .cm-keyword { color: #ff7b72 !important; font-weight: bold; }
+.cm-s-default .cm-number { color: #d2a8ff !important; }
+.cm-s-default .cm-string { color: #a5d6ff !important; }
+.cm-s-default .cm-operator, .cm-s-default .cm-punctuation { color: var(--d-fg) !important; }
+.button, button, input[type="submit"], input[type="button"],
+form input[type="submit"], form button[type="submit"], form button[type="button"] {
+    background-color: var(--d-accent);
+    color: #fff;
+    border: 1px solid var(--d-accent);
+    border-radius: 6px;
+    padding: 6px 14px;
+}
+.button:hover, button:hover, input[type="submit"]:hover,
+form input[type="submit"]:hover, form button[type="button"]:hover { filter: brightness(1.1); }
+
+/* Title bar (the coloured rule beside the page title) */
+.page-header { border-left-color: var(--d-accent) !important; }
+
+footer.ft {
+    background-color: var(--d-panel);
+    border-top: 1px solid var(--d-border);
+    color: var(--d-muted);
+}
+footer.ft a { color: var(--d-muted); }

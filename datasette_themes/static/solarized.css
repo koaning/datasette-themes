@@ -1,0 +1,140 @@
+/* datasette-themes: Solarized
+ *
+ * Ethan Schoonover's Solarized Dark palette, given the full-restyle treatment:
+ * refined typography, radii, shadows, uppercase headers, row hover and facets.
+ */
+:root {
+    --s-bg: #002b36;        /* base03 */
+    --s-panel: #073642;     /* base02 */
+    --s-subtle: #0a4150;
+    --s-border: #0e4a5a;
+    --s-border-strong: #586e75; /* base01 */
+    --s-fg: #93a1a1;        /* base1  */
+    --s-muted: #657b83;     /* base00 */
+    --s-heading: #eee8d5;   /* base2  */
+    --s-link: #268bd2;      /* blue   */
+    --s-link-hover: #2aa198;/* cyan   */
+    --s-accent: #b58900;    /* yellow */
+    --s-radius: 8px;
+    --s-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.35);
+    --s-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--s-bg);
+    color: var(--s-fg);
+    font-family: var(--s-font);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+}
+
+h1, h2, h3, h4, h5, h6 { color: var(--s-heading); letter-spacing: -0.01em; }
+p, li, dt, dd, label, .db-table p { color: var(--s-fg); }
+small, .metadata-description, .zero-results, .rows-and-columns-count { color: var(--s-muted); }
+code, pre, tt { background: var(--s-panel); border: 1px solid var(--s-border); border-radius: 6px; }
+
+a:link, a:visited { color: var(--s-link); text-decoration: none; }
+a:hover, a:focus, a:active { color: var(--s-link-hover); text-decoration: underline; }
+
+header {
+    background-color: var(--s-panel);
+    color: var(--s-muted);
+    border-bottom: 1px solid var(--s-border);
+}
+header a:link, header a:visited, header .crumbs a { color: var(--s-heading); }
+header .crumbs a:hover { color: var(--s-link); }
+details.nav-menu .nav-menu-inner {
+    background-color: var(--s-panel);
+    border: 1px solid var(--s-border);
+    border-radius: var(--s-radius);
+    box-shadow: var(--s-shadow);
+    padding: 6px;
+}
+.nav-menu-inner a { color: var(--s-heading); border-radius: 6px; padding: 6px 10px; }
+.nav-menu-inner a:hover { background: var(--s-subtle); text-decoration: none; }
+
+.table-wrapper {
+    border: 1px solid var(--s-border);
+    border-radius: var(--s-radius);
+    box-shadow: var(--s-shadow);
+    overflow: hidden;
+}
+table.rows-and-columns { background-color: var(--s-panel); border: 0; }
+table.rows-and-columns thead th {
+    background-color: var(--s-subtle);
+    color: var(--s-heading);
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--s-border) !important;
+}
+table.rows-and-columns td { border-color: var(--s-border) !important; color: var(--s-fg); }
+table.rows-and-columns tbody tr:hover td { background-color: var(--s-subtle); }
+table a:link, table a:visited { color: var(--s-link); }
+
+.facet-info, p.suggested-facets a {
+    background: var(--s-panel);
+    border: 1px solid var(--s-border);
+    border-radius: var(--s-radius);
+    color: var(--s-fg);
+}
+p.suggested-facets a { display: inline-block; border-radius: 999px; padding: 2px 10px; margin: 2px 4px 2px 0; }
+
+input[type="text"], input[type="search"], textarea, select {
+    background-color: var(--s-subtle);
+    color: var(--s-fg);
+    border: 1px solid var(--s-border-strong);
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--s-link);
+    box-shadow: 0 0 0 3px rgba(38, 139, 210, 0.25);
+}
+/* Column-filter dropdowns: theme the .select-wrapper around <select>. */
+.select-wrapper {
+    background-color: var(--s-subtle);
+    border: 1px solid var(--s-border-strong);
+    border-radius: 6px;
+}
+.select-wrapper:focus-within { border-color: var(--s-link); }
+.select-wrapper::after { color: var(--s-muted); }
+.select-wrapper select { color: var(--s-fg); }
+
+/* SQL editor (CodeMirror) matched to the Solarized surfaces */
+.CodeMirror {
+    background: var(--s-panel) !important;
+    color: var(--s-fg) !important;
+    border: 1px solid var(--s-border-strong) !important;
+    border-radius: 6px;
+}
+.CodeMirror-gutters { background: var(--s-bg) !important; border: 0 !important; }
+.CodeMirror-linenumber { color: var(--s-muted) !important; }
+.CodeMirror-cursor { border-left: 1px solid var(--s-heading) !important; }
+.CodeMirror-selected { background: rgba(38, 139, 210, 0.2) !important; }
+.cm-s-default .cm-keyword { color: #859900 !important; font-weight: bold; }
+.cm-s-default .cm-number { color: #d33682 !important; }
+.cm-s-default .cm-string { color: #2aa198 !important; }
+.cm-s-default .cm-operator, .cm-s-default .cm-punctuation { color: var(--s-fg) !important; }
+.button, button, input[type="submit"], input[type="button"],
+form input[type="submit"], form button[type="submit"], form button[type="button"] {
+    background-color: var(--s-accent);
+    color: #002b36;
+    border: 1px solid var(--s-accent);
+    border-radius: 6px;
+    padding: 6px 14px;
+}
+.button:hover, button:hover, input[type="submit"]:hover,
+form input[type="submit"]:hover, form button[type="button"]:hover { filter: brightness(1.08); }
+
+/* Title bar (the coloured rule beside the page title) */
+.page-header { border-left-color: var(--s-accent) !important; }
+
+footer.ft {
+    background-color: var(--s-panel);
+    border-top: 1px solid var(--s-border);
+    color: var(--s-muted);
+}
+footer.ft a { color: var(--s-muted); }

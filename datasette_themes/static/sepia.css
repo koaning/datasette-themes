@@ -1,0 +1,149 @@
+/* datasette-themes: Sepia
+ *
+ * A warm, low-glare "aged paper" light theme with a serif reading feel — a full
+ * restyle: typography, radii, soft shadows, uppercase headers, row hover, facets.
+ */
+:root {
+    --p-bg: #f4ecd8;
+    --p-panel: #fbf6ea;
+    --p-subtle: #efe6cf;
+    --p-border: #ddd0b0;
+    --p-border-strong: #cbb98f;
+    --p-fg: #433422;
+    --p-heading: #2f2415;
+    --p-muted: #7a6a52;
+    --p-link: #9a5b34;
+    --p-link-hover: #c2703f;
+    --p-accent: #8a5a2b;
+    --p-radius: 8px;
+    --p-shadow: 0 1px 2px rgba(90, 66, 26, 0.08), 0 6px 16px rgba(90, 66, 26, 0.1);
+    --p-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+        "Times New Roman", serif;
+}
+
+body {
+    background-color: var(--p-bg);
+    color: var(--p-fg);
+    font-family: var(--p-serif);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 { color: var(--p-heading); font-family: var(--p-serif); }
+p, li, dt, dd, label, .db-table p { color: var(--p-fg); }
+small, .metadata-description, .zero-results, .rows-and-columns-count { color: var(--p-muted); }
+code, pre, tt {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: var(--p-subtle);
+    border: 1px solid var(--p-border);
+    border-radius: 6px;
+}
+
+a:link, a:visited { color: var(--p-link); text-decoration: none; }
+a:hover, a:focus, a:active { color: var(--p-link-hover); text-decoration: underline; }
+
+header {
+    background-color: var(--p-subtle);
+    color: var(--p-muted);
+    border-bottom: 1px solid var(--p-border);
+}
+header a:link, header a:visited, header .crumbs a { color: var(--p-heading); }
+header .crumbs a:hover { color: var(--p-link); }
+details.nav-menu .nav-menu-inner {
+    background-color: var(--p-panel);
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius);
+    box-shadow: var(--p-shadow);
+    padding: 6px;
+}
+.nav-menu-inner a { color: var(--p-heading); border-radius: 6px; padding: 6px 10px; }
+.nav-menu-inner a:hover { background: var(--p-subtle); text-decoration: none; }
+
+.table-wrapper {
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius);
+    box-shadow: var(--p-shadow);
+    overflow: hidden;
+}
+table.rows-and-columns { background-color: var(--p-panel); border: 0; }
+table.rows-and-columns thead th {
+    background-color: var(--p-subtle);
+    color: var(--p-muted);
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    font-family: var(--p-serif);
+    border-bottom: 1px solid var(--p-border) !important;
+}
+table.rows-and-columns td { border-color: var(--p-border) !important; color: var(--p-fg); }
+table.rows-and-columns tbody tr:hover td { background-color: var(--p-subtle); }
+table a:link, table a:visited { color: var(--p-link); }
+
+.facet-info, p.suggested-facets a {
+    background: var(--p-panel);
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius);
+    color: var(--p-fg);
+}
+.facet-info { padding: 0.5rem 0.9rem 0.8rem; }
+.facet-info ul { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+.facet-info li { padding: 0.1rem 0; }
+p.suggested-facets a { display: inline-block; border-radius: 999px; padding: 2px 10px; margin: 2px 4px 2px 0; }
+
+input[type="text"], input[type="search"], textarea, select {
+    background-color: var(--p-panel);
+    color: var(--p-fg);
+    border: 1px solid var(--p-border-strong);
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--p-accent);
+    box-shadow: 0 0 0 3px rgba(138, 90, 43, 0.15);
+}
+/* Column-filter dropdowns: theme the .select-wrapper around <select>. */
+.select-wrapper {
+    background-color: var(--p-panel);
+    border: 1px solid var(--p-border-strong);
+    border-radius: 6px;
+}
+.select-wrapper:focus-within { border-color: var(--p-accent); }
+.select-wrapper::after { color: var(--p-muted); }
+.select-wrapper select { color: var(--p-fg); font-family: var(--p-serif); }
+
+/* SQL editor (CodeMirror) on warm paper */
+.CodeMirror {
+    background: var(--p-panel) !important;
+    color: var(--p-fg) !important;
+    border: 1px solid var(--p-border-strong) !important;
+    border-radius: 6px;
+    font-family: ui-monospace, Menlo, Consolas, monospace !important;
+}
+.CodeMirror-gutters { background: var(--p-subtle) !important; border: 0 !important; }
+.CodeMirror-linenumber { color: var(--p-muted) !important; }
+.CodeMirror-cursor { border-left: 1px solid var(--p-heading) !important; }
+.CodeMirror-selected { background: rgba(138, 90, 43, 0.15) !important; }
+.cm-s-default .cm-keyword { color: #9a5b34 !important; font-weight: bold; }
+.cm-s-default .cm-number { color: #8a5a2b !important; }
+.cm-s-default .cm-string { color: #6a7b2b !important; }
+.cm-s-default .cm-operator, .cm-s-default .cm-punctuation { color: var(--p-fg) !important; }
+.button, button, input[type="submit"], input[type="button"],
+form input[type="submit"], form button[type="submit"], form button[type="button"] {
+    background-color: var(--p-accent);
+    color: var(--p-bg);
+    border: 1px solid var(--p-accent);
+    border-radius: 6px;
+    padding: 6px 14px;
+}
+.button:hover, button:hover, input[type="submit"]:hover,
+form input[type="submit"]:hover, form button[type="button"]:hover { filter: brightness(1.08); }
+
+/* Title bar (the coloured rule beside the page title) */
+.page-header { border-left-color: var(--p-accent) !important; }
+
+footer.ft {
+    background-color: var(--p-subtle);
+    border-top: 1px solid var(--p-border);
+    color: var(--p-muted);
+}
+footer.ft a { color: var(--p-muted); }

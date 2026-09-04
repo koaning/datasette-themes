@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+*.pyc
+.pytest_cache/
+build/
+dist/
+
+# Local demo databases (rebuild with the CSV API — see below)
+demo/*.db

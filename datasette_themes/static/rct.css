@@ -1,0 +1,253 @@
+/* datasette-themes: RollerCoaster (RCT)
+ *
+ * Inspired by koaning/rct-css — RollerCoaster Tycoon 2 panel chrome. Flat taupe
+ * fills, 2px light/dark bevels, a grass background and the Departure Mono pixel
+ * font. rct-css itself is class-based (.rct-*), so rather than importing it we
+ * map its aesthetic onto Datasette's real markup. Palette + bevel technique are
+ * taken from rct.css's "taupe" theme.
+ */
+@font-face {
+    font-family: "Departure Mono";
+    src: url("departure-mono.woff2") format("woff2");
+    font-display: swap;
+}
+
+:root {
+    --rct-body: #8e8272;
+    --rct-light: #beb29a;   /* top/left bevel highlight */
+    --rct-dark: #48402f;    /* bottom/right bevel shadow */
+    --rct-field: #7f7462;
+    --rct-title: #4d4535;
+    --rct-ink: #171310;
+    --rct-ink-soft: #2c2519;
+    --rct-frame: #241d12;
+    /* Raised panel bevel and pressed/inset bevel */
+    --rct-raise: inset 2px 2px 0 var(--rct-light), inset -2px -2px 0 var(--rct-dark);
+    --rct-inset: inset 2px 2px 0 var(--rct-dark), inset -2px -2px 0 var(--rct-light);
+}
+
+body {
+    /* Classic RCT green grass */
+    background: repeating-conic-gradient(#4c7a30 0% 25%, #446f2a 0% 50%) 0 0 / 96px 96px;
+    color: var(--rct-ink);
+    font-family: "Departure Mono", ui-monospace, "Courier New", monospace;
+    letter-spacing: 0;
+    -webkit-font-smoothing: none;
+    font-smooth: never;
+}
+
+/* Give the main content the look of an RCT window sitting on the grass */
+.not-footer {
+    background: var(--rct-body);
+    box-shadow: 0 0 0 1px var(--rct-frame), var(--rct-raise);
+    margin: 12px;
+    padding: 8px 14px 20px;
+}
+
+h1, h2, h3, h4, h5, h6 { color: var(--rct-ink); font-weight: normal; }
+p, li, dt, dd, label, .db-table p { color: var(--rct-ink-soft); }
+small, .metadata-description, .zero-results { color: var(--rct-title); }
+
+a:link, a:visited { color: #2b3a63; }
+a:hover, a:focus, a:active { color: #14306e; }
+
+/* Header styled as an RCT window title bar */
+header {
+    background-color: var(--rct-title);
+    color: #e7dfce;
+    box-shadow: var(--rct-raise);
+}
+header a:link, header a:visited, header .crumbs a { color: #e7dfce; }
+header .crumbs a:hover { color: #fff; }
+
+/* Hamburger menu as a beveled window */
+details.nav-menu > summary { color: #e7dfce; }
+details.nav-menu .nav-menu-inner {
+    background-color: var(--rct-body);
+    box-shadow: 0 0 0 1px var(--rct-frame), var(--rct-raise);
+    padding: 6px;
+}
+.nav-menu-inner a { color: var(--rct-ink); }
+.nav-menu-inner a:hover { background: var(--rct-field); }
+
+/* Tables: title-bar header, field-colored body, bevelled frame */
+.table-wrapper {
+    background: var(--rct-body);
+    box-shadow: 0 0 0 1px var(--rct-frame), var(--rct-inset);
+    padding: 3px;
+}
+table.rows-and-columns { background-color: var(--rct-field); border: 0; }
+table.rows-and-columns thead th {
+    background-color: var(--rct-title);
+    color: #e7dfce;
+    border: 0 !important;
+    text-transform: uppercase;
+    font-weight: normal;
+}
+/* Column-name links sit on the dark title bar — keep them light, not blue */
+table.rows-and-columns thead th a:link,
+table.rows-and-columns thead th a:visited { color: #e7dfce; }
+table.rows-and-columns thead th a:hover { color: #fff; }
+table.rows-and-columns td {
+    border-color: var(--rct-dark) !important;
+    color: var(--rct-ink);
+}
+/* Keep cells compact: truncate long values with an ellipsis instead of letting
+   rows grow tall. */
+table.rows-and-columns thead th,
+table.rows-and-columns tbody td {
+    max-width: 24ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+table.rows-and-columns tbody tr:nth-child(even) td {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+table a:link, table a:visited { color: #2b3a63; }
+
+/* Show unit icons etc. crisply (no smoothing on scaled pixel art) */
+table img { image-rendering: pixelated; }
+
+/* Facets as little beveled panels */
+.facet-info, p.suggested-facets a {
+    background: var(--rct-body);
+    box-shadow: var(--rct-raise);
+    color: var(--rct-ink);
+}
+.facet-info { padding: 0.5rem 0.9rem 0.7rem; }
+.facet-info ul { padding-left: 1.2rem; margin: 0.3rem 0 0; }
+.facet-info li { padding: 0.05rem 0; }
+p.suggested-facets a { display: inline-block; padding: 2px 8px; margin: 2px 4px 2px 0; }
+
+/* Breathing room between the facet panels and the table below them */
+.facet-results { margin-bottom: 1.5rem; }
+
+/* Inputs = inset (pressed) fields, buttons = raised bevels */
+input[type="text"],
+input[type="search"],
+textarea,
+select {
+    background-color: var(--rct-field);
+    color: var(--rct-ink);
+    border: 0;
+    box-shadow: var(--rct-inset);
+    font-family: "Departure Mono", ui-monospace, "Courier New", monospace;
+}
+/* Column-filter dropdowns: Datasette wraps <select> in .select-wrapper (which
+   carries the background + caret), so the wrapper is what we theme. */
+.select-wrapper {
+    background-color: var(--rct-field);
+    border: 0;
+    border-radius: 0;
+    box-shadow: var(--rct-inset);
+}
+.select-wrapper::after { color: var(--rct-ink); }
+.select-wrapper select {
+    color: var(--rct-ink);
+    font-family: "Departure Mono", ui-monospace, "Courier New", monospace;
+}
+
+/* Nicer open dropdown, in the spirit of koaning/rct-css. The browser normally
+   renders the opened <option> list as a native OS popup (white bg, system font,
+   blue highlight) that ignores everything above. Where the customizable-<select>
+   API is available (Chrome 135+, Safari 27+) we opt the filter selects into it
+   and dress the popup as a raised RCT window. Gated behind @supports so every
+   other browser keeps the untouched native fallback. */
+@supports (appearance: base-select) {
+    .select-wrapper select,
+    .select-wrapper select::picker(select) {
+        appearance: base-select;
+    }
+    /* Datasette's wrapper caret would collide with the select's own picker-icon */
+    .select-wrapper:has(select)::after { content: none; }
+    .select-wrapper select::picker-icon { color: var(--rct-ink); }
+
+    /* The popup: a raised beveled panel, same recipe as .nav-menu-inner */
+    .select-wrapper select::picker(select) {
+        background: var(--rct-body);
+        box-shadow: 0 0 0 1px var(--rct-frame), var(--rct-raise);
+        border: 0;
+        border-radius: 0;
+        padding: 4px;
+        font-family: "Departure Mono", ui-monospace, "Courier New", monospace;
+    }
+    .select-wrapper select option {
+        background: transparent;
+        color: var(--rct-ink);
+        padding: 3px 8px;
+        font-family: "Departure Mono", ui-monospace, "Courier New", monospace;
+    }
+    .select-wrapper select option:hover,
+    .select-wrapper select option:focus {
+        background: var(--rct-field);
+    }
+    /* Selected row echoes the RCT title bar instead of the OS blue */
+    .select-wrapper select option:checked {
+        background: var(--rct-title);
+        color: #e7dfce;
+    }
+    .select-wrapper select option::checkmark { color: #e7dfce; }
+}
+
+/* SQL editor (CodeMirror) styled as an inset RCT field */
+.CodeMirror {
+    background: var(--rct-field) !important;
+    color: var(--rct-ink) !important;
+    box-shadow: 0 0 0 1px var(--rct-frame), var(--rct-inset);
+    font-family: "Departure Mono", ui-monospace, "Courier New", monospace !important;
+    border: 0 !important;
+}
+.CodeMirror-gutters { background: var(--rct-title) !important; border: 0 !important; }
+.CodeMirror-linenumber { color: #e7dfce !important; }
+.CodeMirror-cursor { border-left: 2px solid var(--rct-ink) !important; }
+.CodeMirror-selected { background: rgba(0, 0, 0, 0.25) !important; }
+.cm-s-default .cm-keyword { color: #2b3a63 !important; font-weight: bold; }
+.cm-s-default .cm-number { color: #6e4e10 !important; }
+.cm-s-default .cm-string { color: #3c4318 !important; }
+.cm-s-default .cm-operator, .cm-s-default .cm-punctuation { color: var(--rct-ink) !important; }
+.button, button, input[type="submit"], input[type="button"],
+form input[type="submit"], form button[type="submit"], form button[type="button"] {
+    background-color: var(--rct-body);
+    color: var(--rct-ink);
+    border: 0;
+    box-shadow: 0 0 0 1px var(--rct-frame), var(--rct-raise);
+    font-family: "Departure Mono", ui-monospace, "Courier New", monospace;
+}
+.button:active, button:active, input[type="submit"]:active,
+form input[type="submit"]:active, form button[type="button"]:active {
+    box-shadow: 0 0 0 1px var(--rct-frame), var(--rct-inset);
+}
+
+/* Export ("advanced") panel as a beveled window */
+.advanced-export {
+    background-color: var(--rct-body) !important;
+    box-shadow: 0 0 0 1px var(--rct-frame), var(--rct-raise);
+    color: var(--rct-ink);
+}
+/* Make the Export CSV button bigger and gold so it stands out (Datasette
+   otherwise shrinks it to 0.6em). Gold bevel from rct-css's "tan" palette. */
+.advanced-export input[type="submit"] {
+    background-color: #c59733;
+    color: #2f2415;
+    box-shadow: 0 0 0 1px var(--rct-frame),
+        inset 2px 2px 0 #e2bd5f, inset -2px -2px 0 #6e4e10;
+    font-size: 1em;
+    padding: 7px 20px;
+    margin-left: 1em;
+    font-family: "Departure Mono", ui-monospace, "Courier New", monospace;
+}
+.advanced-export input[type="submit"]:active {
+    box-shadow: 0 0 0 1px var(--rct-frame),
+        inset 2px 2px 0 #6e4e10, inset -2px -2px 0 #e2bd5f;
+}
+
+/* Title bar (the coloured rule beside the page title) */
+.page-header { border-left-color: var(--rct-title) !important; }
+
+footer.ft {
+    background-color: var(--rct-title);
+    box-shadow: var(--rct-raise);
+    border-top: 0;
+}
+footer.ft, footer.ft a { color: #e7dfce; }
