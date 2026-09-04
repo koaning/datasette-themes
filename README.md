@@ -17,11 +17,11 @@ Features:
 
 | Theme | Description |
 |-------|-------------|
-| Vercel | Clean, high-contrast, Geist-inspired: monochrome surfaces, hairline borders, a blue accent, soft radii. |
-| Dark | A comfortable modern dark theme. |
-| Solarized | Ethan Schoonover's Solarized Dark palette. |
-| Sepia | A warm, low-glare "aged paper" light theme with a serif reading feel. |
-| RollerCoaster | RollerCoaster Tycoon 2 panel chrome — taupe bevels, grass background and a bundled pixel font. Inspired by [koaning/rct-css](https://github.com/koaning/rct-css). |
+| Vercel | Taking some hints from Vercel-like pages |
+| Dark | A modern dark theme. |
+| Solarized | Variation of Solarized Dark palette. |
+| Sepia | An "aged paper" light theme with a serif reading feel. |
+| RollerCoaster | RollerCoaster Tycoon themed. Inspired by [koaning/rct-css](https://github.com/koaning/rct-css). |
 
 ## Installation
 
