@@ -77,13 +77,61 @@ with:
 make data
 ```
 
-## Customizing / adding themes
+## Adding your own themes (via config)
 
-Themes are plain CSS files under `datasette_themes/static/`, registered in the
-`THEMES` dict in `datasette_themes/__init__.py`. Datasette serves these files with no
+You don't have to fork the plugin to ship your own themes. Serve a CSS file from
+your Datasette (for example with `datasette --static static:./static`) and register
+it under the `themes` plugin config. Each entry is a theme id mapping to a `label`
+and the stylesheet `url`:
+
+```json
+{
+  "plugins": {
+    "datasette-themes": {
+      "themes": {
+        "corp": { "label": "Corp Brand", "url": "/static/corp.css" }
+      }
+    }
+  }
+}
+```
+
+Custom themes appear in the picker (with live preview) and behave exactly like the
+bundled ones. Root-relative `url`s are resolved against Datasette's `base_url`, so
+they keep working under a path prefix; absolute `https://…` URLs are used as-is.
+
+### Showing only your own themes
+
+Use `bundled_themes` to control which of the shipped themes are offered:
+
+- `true` (default) — show all bundled themes.
+- `false` — hide every bundled theme.
+- a list of ids — an allowlist, e.g. `["dark", "rct"]`.
+
+To show **only your own** themes, hide the bundled ones and define your own:
+
+```json
+{
+  "plugins": {
+    "datasette-themes": {
+      "bundled_themes": false,
+      "themes": {
+        "corp": { "label": "Corp Brand", "url": "/static/corp.css" }
+      }
+    }
+  }
+}
+```
+
+A theme that is hidden (or never registered) can't be applied even via an old
+cookie or a `?_theme_preview=` link.
+
+### Editing the bundled themes from source
+
+The bundled themes are plain CSS files under `datasette_themes/static/`, registered in
+the `THEMES` dict in `datasette_themes/__init__.py`. Datasette serves these files with no
 cache headers, so when the plugin is installed editable you can **edit a `.css` file
-and simply refresh the browser** — no server restart or reinstall needed. To add a new
-theme, drop a `.css` file in `static/` and add an entry to `THEMES`.
+and simply refresh the browser** — no server restart or reinstall needed.
 
 ## How it works
 

@@ -1,9 +1,10 @@
 from datasette import hookimpl
 from datasette.utils.asgi import Response
 
-# The single source of truth for which themes exist. Each entry maps a theme
-# id (used in the cookie and query string) to a display label and the CSS file
-# bundled under datasette_themes/static/.
+# The catalog of themes bundled with the plugin. Each entry maps a theme id
+# (used in the cookie and query string) to a display label and the CSS file
+# shipped under datasette_themes/static/. Site operators can hide any of these
+# and register their own via plugin config -- see _themes() below.
 THEMES = {
     "vercel": {"label": "Vercel", "file": "vercel.css"},
     "dark": {"label": "Dark", "file": "dark.css"},
@@ -22,11 +23,78 @@ DEFAULT = "__default__"
 COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 
 
+def _themes(datasette):
+    """Return the effective ``{id: {"label", "url"}}`` registry for this site.
+
+    Starts from the bundled :data:`THEMES` catalog (filtered by the
+    ``bundled_themes`` config) and then layers on any operator-defined themes
+    from the ``themes`` config. This is the single source of truth used by every
+    hook/route, so custom themes work everywhere the bundled ones do.
+
+    Config (under ``plugins["datasette-themes"]``)::
+
+        "bundled_themes": true            # show all bundled themes (default)
+        "bundled_themes": false           # hide every bundled theme
+        "bundled_themes": ["dark", "rct"] # allowlist of bundled ids to keep
+        "themes": {
+            "corp": {"label": "Corp", "url": "/static/corp.css"}
+        }
+
+    To show *only* your own themes, set ``"bundled_themes": false`` and define
+    your own under ``themes``.
+    """
+    config = datasette.plugin_config("datasette-themes") or {}
+
+    bundled = config.get("bundled_themes", True)
+    if bundled is False:
+        allowed = []
+    elif isinstance(bundled, (list, tuple)):
+        wanted = set(bundled)
+        allowed = [tid for tid in THEMES if tid in wanted]
+    else:  # True, or any unexpected value -> keep them all
+        allowed = list(THEMES)
+
+    themes = {
+        tid: {
+            "label": THEMES[tid]["label"],
+            "url": datasette.urls.static_plugins(
+                "datasette_themes", THEMES[tid]["file"]
+            ),
+        }
+        for tid in allowed
+    }
+
+    custom = config.get("themes")
+    if isinstance(custom, dict):
+        for tid, spec in custom.items():
+            if not isinstance(spec, dict):
+                continue
+            url = spec.get("url")
+            if not url:  # a theme with no stylesheet is meaningless
+                continue
+            themes[tid] = {
+                "label": spec.get("label", tid),
+                "url": _resolve_url(datasette, url),
+            }
+
+    return themes
+
+
+def _resolve_url(datasette, url):
+    """Resolve a configured theme URL.
+
+    Root-relative paths are passed through ``datasette.urls.path`` so custom
+    themes keep working when Datasette is mounted under a ``base_url`` prefix;
+    absolute/protocol-relative URLs are used verbatim.
+    """
+    if url.startswith("/") and not url.startswith("//"):
+        return datasette.urls.path(url)
+    return url
+
+
 def _theme_css_url(datasette, name):
-    "Return the static-plugins URL for a valid theme, else None."
-    if name in THEMES:
-        return datasette.urls.static_plugins("datasette_themes", THEMES[name]["file"])
-    return None
+    "Return the CSS URL for a valid (bundled or custom) theme, else None."
+    return (_themes(datasette).get(name) or {}).get("url")
 
 
 async def _preview_target(datasette):
@@ -81,14 +149,15 @@ def register_routes():
 async def themes_page(request, datasette):
     # Preview query param wins over the persisted cookie so previewing never
     # overwrites the visitor's current selection.
+    registry = _themes(datasette)
     preview = request.args.get("_theme_preview")
     current = request.cookies.get(COOKIE)
-    active = preview if preview in THEMES else None
+    active = preview if preview in registry else None
     if active is None:
-        active = current if current in THEMES else None
+        active = current if current in registry else None
 
     themes = [
-        {"id": key, "label": value["label"]} for key, value in THEMES.items()
+        {"id": key, "label": value["label"]} for key, value in registry.items()
     ]
 
     # Build the URL for the embedded live preview: a real table page, carrying
@@ -108,7 +177,7 @@ async def themes_page(request, datasette):
             # The theme applied to *this* page (preview or current cookie).
             "preview_css_url": _theme_css_url(datasette, active),
             # The persisted selection, for the "currently active" indicator.
-            "current": current if current in THEMES else None,
+            "current": current if current in registry else None,
             # A real table page to embed as a live preview (may be None).
             "demo_url": demo_url,
         },
@@ -125,7 +194,7 @@ async def themes_set(request, datasette):
         next_path = datasette.urls.path("/-/themes")
 
     response = Response.redirect(next_path)
-    if name in THEMES:
+    if name in _themes(datasette):
         response.set_cookie(
             COOKIE,
             name,

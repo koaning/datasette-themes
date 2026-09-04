@@ -136,6 +136,76 @@ async def test_preview_table_config_is_respected(tmp_path):
 
 
 @pytest.mark.asyncio
+async def test_custom_theme_from_config_is_listed_and_selectable():
+    ds = Datasette(
+        [],
+        memory=True,
+        metadata={
+            "plugins": {
+                "datasette-themes": {
+                    "themes": {
+                        "corp": {"label": "Corp Brand", "url": "/static/corp.css"}
+                    }
+                }
+            }
+        },
+    )
+    # Listed on the picker alongside the bundled themes.
+    picker = await ds.client.get("/-/themes")
+    assert "Corp Brand" in picker.text
+    assert "Vercel" in picker.text
+    # Selectable: the cookie is set and its CSS is injected site-wide.
+    set_response = await ds.client.get("/-/themes/set?theme=corp")
+    assert set_response.cookies.get(COOKIE) == "corp"
+    page = await ds.client.get("/", cookies={COOKIE: "corp"})
+    assert "/static/corp.css" in page.text
+
+
+@pytest.mark.asyncio
+async def test_bundled_themes_false_shows_only_custom():
+    ds = Datasette(
+        [],
+        memory=True,
+        metadata={
+            "plugins": {
+                "datasette-themes": {
+                    "bundled_themes": False,
+                    "themes": {
+                        "corp": {"label": "Corp Brand", "url": "/static/corp.css"}
+                    },
+                }
+            }
+        },
+    )
+    picker = await ds.client.get("/-/themes")
+    assert "Corp Brand" in picker.text
+    # No bundled theme labels appear.
+    for theme in THEMES.values():
+        assert theme["label"] not in picker.text
+    # A disabled bundled theme can no longer be applied via cookie.
+    page = await ds.client.get("/", cookies={COOKIE: "dark"})
+    assert "static-plugins/datasette_themes" not in page.text
+
+
+@pytest.mark.asyncio
+async def test_bundled_themes_allowlist():
+    ds = Datasette(
+        [],
+        memory=True,
+        metadata={
+            "plugins": {"datasette-themes": {"bundled_themes": ["dark", "rct"]}}
+        },
+    )
+    picker = await ds.client.get("/-/themes")
+    assert THEMES["dark"]["label"] in picker.text
+    assert THEMES["rct"]["label"] in picker.text
+    assert THEMES["vercel"]["label"] not in picker.text
+    # An excluded bundled theme is not applied even if a cookie names it.
+    page = await ds.client.get("/", cookies={COOKIE: "vercel"})
+    assert "static-plugins/datasette_themes" not in page.text
+
+
+@pytest.mark.asyncio
 async def test_next_open_redirect_is_blocked(ds):
     response = await ds.client.get(
         "/-/themes/set?theme=dark&next=https://evil.example.com/"
