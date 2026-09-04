@@ -2,7 +2,7 @@
 PORT ?= $(or $(CONDUCTOR_PORT),8123)
 DBS := demo/earthquakes.db demo/sleep_and_gpa.db demo/aom_units.db demo/everest.db
 
-.PHONY: dev data test install clean
+.PHONY: dev data test install clean pypi
 
 ## dev: build demo data if needed, then run the preview server with the plugin
 dev:
@@ -21,3 +21,9 @@ test:
 ## clean: remove the generated demo databases
 clean:
 	rm -f $(DBS)
+	
+## pypi: build the distribution and publish it to PyPI
+pypi:
+	uv build
+	uv publish
+
