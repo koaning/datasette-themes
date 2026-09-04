@@ -1,0 +1,25 @@
+{
+  "title": "datasette-themes demo",
+  "description": "Sample data for previewing datasette-themes.",
+  "plugins": {
+    "datasette-themes": {
+      "preview_table": "aom_units/units"
+    }
+  },
+  "databases": {
+    "aom_units": {
+      "tables": {
+        "units": {
+          "facets": ["faction", "role", "age", "expansion"]
+        }
+      }
+    },
+    "earthquakes": {
+      "tables": {
+        "earthquakes": {
+          "facets": ["magType", "region", "mag_category"]
+        }
+      }
+    }
+  }
+}
