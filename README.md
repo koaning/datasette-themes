@@ -1,17 +1,17 @@
 # datasette-themes
 
-A [Datasette](https://datasette.io/) plugin that ships a set of ambitious CSS
-themes and lets a visitor pick one from the hamburger (navigation) menu — with a
-**live preview against a real table** (rows, facets, SQL and images) before you commit.
+A [Datasette](https://datasette.io/) plugin to make theming slightly easier. Lets a visitor 
+pick one from the hamburger (navigation) menu and gives them a preview interface.
+
+Features: 
 
 - **Off by default** — Datasette looks exactly as it normally does until a visitor
   picks a theme.
-- **Live preview** — the picker embeds a real table page in an iframe and restyles
-  it as you preview each theme, so you see how tables, facets and SQL actually look.
-- **No JavaScript, no flash** — the chosen theme is remembered in a cookie and
+- **Live preview** — you can see which theme works best for you
+- **Theme per User** — the chosen theme is remembered in a cookie and
   injected server-side on first paint via the `extra_css_urls` hook.
-- **Full restyles, not recolors** — each theme changes typography, spacing, radii,
-  shadows, tables, facets, forms and the header/hamburger chrome.
+- **Full restyles** — each theme can change typography, spacing, radii,
+  shadows, tables, facets, etc. 
 
 ## Bundled themes
 
@@ -77,12 +77,11 @@ with:
 make data
 ```
 
-## Adding your own themes (via config)
+## Adding your own themes
 
-You don't have to fork the plugin to ship your own themes. Serve a CSS file from
-your Datasette (for example with `datasette --static static:./static`) and register
-it under the `themes` plugin config. Each entry is a theme id mapping to a `label`
-and the stylesheet `url`:
+You don't need to touch the plugin's internals to add a theme. Serve a CSS file from
+your Datasette (e.g. `datasette --static static:./static`) and register it under the
+`themes` plugin config — each entry maps a theme id to a `label` and stylesheet `url`:
 
 ```json
 {
@@ -96,19 +95,15 @@ and the stylesheet `url`:
 }
 ```
 
-Custom themes appear in the picker (with live preview) and behave exactly like the
-bundled ones. Root-relative `url`s are resolved against Datasette's `base_url`, so
-they keep working under a path prefix; absolute `https://…` URLs are used as-is.
+Your theme then shows up in the picker (with live preview) and behaves exactly like a
+bundled one. Root-relative `url`s are resolved against Datasette's `base_url`; absolute
+`https://…` URLs are used as-is.
 
 ### Showing only your own themes
 
-Use `bundled_themes` to control which of the shipped themes are offered:
-
-- `true` (default) — show all bundled themes.
-- `false` — hide every bundled theme.
-- a list of ids — an allowlist, e.g. `["dark", "rct"]`.
-
-To show **only your own** themes, hide the bundled ones and define your own:
+Use `bundled_themes` to control which shipped themes are offered: `true` (default) shows
+all of them, `false` hides them all, and a list is an allowlist (e.g. `["dark", "rct"]`).
+To show **only** your own, hide the bundled ones and register your own:
 
 ```json
 {
@@ -123,15 +118,15 @@ To show **only your own** themes, hide the bundled ones and define your own:
 }
 ```
 
-A theme that is hidden (or never registered) can't be applied even via an old
-cookie or a `?_theme_preview=` link.
+A hidden or unregistered theme can't be applied, even via an old cookie or a
+`?_theme_preview=` link.
 
 ### Editing the bundled themes from source
 
-The bundled themes are plain CSS files under `datasette_themes/static/`, registered in
-the `THEMES` dict in `datasette_themes/__init__.py`. Datasette serves these files with no
-cache headers, so when the plugin is installed editable you can **edit a `.css` file
-and simply refresh the browser** — no server restart or reinstall needed.
+If you're hacking on the plugin itself, the bundled themes are plain CSS files under
+`datasette_themes/static/`, registered in the `THEMES` dict in
+`datasette_themes/__init__.py`. Datasette serves them with no cache headers, so on an
+editable install you can edit a `.css` file and just refresh the browser.
 
 ## How it works
 
